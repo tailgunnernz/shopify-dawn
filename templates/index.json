@@ -12,24 +12,6 @@
     "a906c273-a8eb-416e-ade7-04155872f8f7": {
       "type": "slideshow",
       "blocks": {
-        "slide_hFNLQM": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/black_friday_4.jpg",
-            "heading": "",
-            "heading_size": "h1",
-            "subheading": "",
-            "button_label": "BLACK FRIDAY SALE",
-            "link": "https://www.footwearandapparel.co.nz/collections/black-friday",
-            "button_style_secondary": true,
-            "box_align": "middle-center",
-            "show_text_box": true,
-            "text_alignment": "center",
-            "image_overlay_opacity": 0,
-            "color_scheme": "accent-2",
-            "text_alignment_mobile": "center"
-          }
-        },
         "slide_cX8JJa": {
           "type": "slide",
           "settings": {
@@ -104,7 +86,6 @@
         }
       },
       "block_order": [
-        "slide_hFNLQM",
         "slide_cX8JJa",
         "slide_GeJ3Dw",
         "slide_ydd6RK",
