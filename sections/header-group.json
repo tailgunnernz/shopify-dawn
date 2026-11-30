@@ -104,12 +104,38 @@
         "enable_country_selector": false,
         "enable_language_selector": false
       }
+    },
+    "announcement_bar_KqgizF": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement_E9NGFr": {
+          "type": "announcement",
+          "settings": {
+            "text": "CHRISTMAS HOURS: Our sales office and factory will be closed from 23rd December 2026 to 5th January 2027.",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "announcement_E9NGFr"
+      ],
+      "name": "t:sections.announcement-bar.presets.name",
+      "settings": {
+        "color_scheme": "scheme-5",
+        "show_line_separator": true,
+        "show_social": false,
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "enable_country_selector": false,
+        "enable_language_selector": false
+      }
     }
   },
   "order": [
     "announcement-bar",
     "header",
     "custom_liquid_PcUPwM",
-    "announcement_bar_MCkik9"
+    "announcement_bar_MCkik9",
+    "announcement_bar_KqgizF"
   ]
 }
