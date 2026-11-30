@@ -68,6 +68,7 @@
         },
         "slide_7fX7tb": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/All_Blacks_Black_ferns_banner_LONG-04.jpg",
             "heading": "",
@@ -325,6 +326,7 @@
         },
         "row_FmxWaL": {
           "type": "row",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/All_Blacks_Black_ferns_collection_home_page-03.jpg",
             "caption": "Official Licensee",
@@ -550,7 +552,7 @@
           "settings": {
             "image": "shopify://shop_images/all_blakcs_collection.png",
             "title": "All Blacks®",
-            "text": "<p><strong>Save 10% on All Blacks® & Black Ferns® Flags! </strong></p><p><strong>*Offer available until November 30th</strong></p><p>Flagmakers Ltd is an Official Licensee to the All Blacks®.</p>",
+            "text": "<p>Flagmakers Ltd is an Official Licensee to the All Blacks®.</p>",
             "link_label": "View All Blacks®",
             "link": "shopify://collections/all-blacks"
           }
@@ -797,6 +799,7 @@
             "autoplay_speed": 3,
             "review_line_clamp": 5,
             "show_headline": true,
+            "rating_number_mode": "auto",
             "show_review_count": true,
             "show_google_logo": true,
             "show_review_time": true,
