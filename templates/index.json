@@ -68,14 +68,13 @@
         },
         "slide_7fX7tb": {
           "type": "slide",
-          "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/All_Blacks_Black_ferns_banner_LONG-04.jpg",
+            "image": "shopify://shop_images/durapole_banner_2_2d481813-e767-43a0-af06-d38d52d4e496.png",
             "heading": "",
             "heading_size": "h1",
             "subheading": "",
             "button_label": "",
-            "link": "shopify://collections/all-blacks-black-ferns-flags",
+            "link": "shopify://collections/feather-and-teardrop-flags-premium-high-strength",
             "button_style_secondary": false,
             "box_align": "middle-center",
             "show_text_box": false,
