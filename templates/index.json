@@ -87,14 +87,14 @@
         "slide_dnpCXF": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Natty_Glasses_1.png",
+            "image": "shopify://shop_images/1_590x_a8b615c5-21e2-49d8-a71c-7ba34ccd383d.avif",
             "heading": "",
             "heading_size": "h2",
             "subheading": "",
-            "button_label": "Shop Natty Glasses",
+            "button_label": "Natty Glasses",
             "link": "shopify://collections/natty",
             "button_style_secondary": true,
-            "box_align": "bottom-left",
+            "box_align": "middle-center",
             "show_text_box": true,
             "text_alignment": "center",
             "image_overlay_opacity": 0,
