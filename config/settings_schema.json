@@ -1451,5 +1451,39 @@
         "default": "scheme-1"
       }
     ]
+  },
+  {
+    "name": "Holiday closure",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Turns off online ordering between the two times below and shows the message at the top of every page. Write each time as YYYY-MM-DDTHH:MM with the NZ offset on the end: +13:00 in summer (late September to early April), +12:00 in winter."
+      },
+      {
+        "type": "checkbox",
+        "id": "holiday_closure_enabled",
+        "label": "Turn on holiday closure",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "holiday_closure_start",
+        "label": "Ordering closes at",
+        "placeholder": "2026-12-21T00:00+13:00"
+      },
+      {
+        "type": "text",
+        "id": "holiday_closure_end",
+        "label": "Ordering reopens at",
+        "placeholder": "2027-01-11T00:00+13:00"
+      },
+      {
+        "type": "text",
+        "id": "holiday_closure_message",
+        "label": "Message",
+        "default": "Online orders are closed over the holidays and reopen on [reopen_date].",
+        "info": "[reopen_date] is replaced with the reopening date, e.g. Monday 11 January."
+      }
+    ]
   }
 ]

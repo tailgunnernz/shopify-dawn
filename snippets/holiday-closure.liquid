@@ -1,0 +1,132 @@
+{%- comment -%}
+  Holiday closure: turns off online ordering between two times set in
+  Theme settings > Holiday closure, and shows a banner instead.
+
+  Usage:
+    {% render 'holiday-closure' %}               in <head>: styles + script
+    {% render 'holiday-closure', banner: true %} after <body>: the banner
+
+  Shopify caches rendered pages, so Liquid's 'now' is the time the page was
+  generated, not the time it is viewed. The script re-checks the times in the
+  browser so a page cached before the closure still closes on time, and a page
+  cached during the closure reopens on time. The server's answer also counts
+  until the reopening time, which covers visitors whose device clock is wrong.
+{%- endcomment -%}
+
+{%- liquid
+  assign hc_enabled = false
+  if settings.holiday_closure_enabled and settings.holiday_closure_start != blank and settings.holiday_closure_end != blank
+    assign hc_start = settings.holiday_closure_start | date: '%s' | plus: 0
+    assign hc_end = settings.holiday_closure_end | date: '%s' | plus: 0
+    if hc_start > 1000000000 and hc_end > hc_start
+      assign hc_enabled = true
+    endif
+  endif
+-%}
+
+{%- if hc_enabled -%}
+  {%- liquid
+    assign hc_now = 'now' | date: '%s' | plus: 0
+    assign hc_server_closed = false
+    if hc_now >= hc_start and hc_now < hc_end
+      assign hc_server_closed = true
+    endif
+  -%}
+
+  {%- if banner -%}
+    {%- liquid
+      assign hc_reopen = settings.holiday_closure_end | date: '%A %-d %B'
+      assign hc_message = settings.holiday_closure_message | default: 'Online orders are closed over the holidays and reopen on [reopen_date].' | replace: '[reopen_date]', hc_reopen
+    -%}
+    <div class="holiday-closure-banner" role="status">
+      <p>{{ hc_message | escape }}</p>
+    </div>
+  {%- else -%}
+    <style>
+      .holiday-closure-banner {
+        display: none;
+      }
+      html.holiday-closed .holiday-closure-banner {
+        display: block;
+        padding: 1.2rem 2rem;
+        background: rgb(var(--color-foreground));
+        color: rgb(var(--color-background));
+        text-align: center;
+        font-size: 1.5rem;
+        line-height: 1.4;
+      }
+      html.holiday-closed .holiday-closure-banner p {
+        margin: 0;
+        max-width: 80rem;
+        margin-inline: auto;
+      }
+      html.holiday-closed product-form,
+      html.holiday-closed .product-form__buttons,
+      html.holiday-closed .product-form__quantity,
+      html.holiday-closed .shopify-payment-button,
+      html.holiday-closed .quick-add,
+      html.holiday-closed #cart-icon-bubble,
+      html.holiday-closed cart-drawer,
+      html.holiday-closed cart-notification,
+      html.holiday-closed .cart__ctas,
+      html.holiday-closed .cart__dynamic-checkout-buttons,
+      html.holiday-closed #storePickupApp {
+        display: none !important;
+      }
+    </style>
+    {%- if hc_server_closed -%}
+      <noscript>
+        <style>
+          .holiday-closure-banner { display: block; padding: 1.2rem 2rem; text-align: center; }
+          product-form, .product-form__buttons, .product-form__quantity, .shopify-payment-button,
+          .quick-add, #cart-icon-bubble, cart-drawer, cart-notification, .cart__ctas,
+          .cart__dynamic-checkout-buttons, #storePickupApp { display: none !important; }
+        </style>
+      </noscript>
+    {%- endif -%}
+    <script>
+      (function () {
+        var start = {{ hc_start }} * 1000;
+        var end = {{ hc_end }} * 1000;
+        var serverClosed = {{ hc_server_closed }};
+        var root = document.documentElement;
+
+        function isClosed() {
+          var now = Date.now();
+          return (now >= start && now < end) || (serverClosed && now < end);
+        }
+
+        function update() {
+          root.classList.toggle('holiday-closed', isClosed());
+        }
+
+        update();
+        setInterval(update, 60000);
+
+        function block(event) {
+          if (!isClosed()) return;
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }
+
+        document.addEventListener(
+          'submit',
+          function (event) {
+            var action = (event.target && event.target.getAttribute('action')) || '';
+            if (action.indexOf('/cart') !== -1 || action.indexOf('/checkout') !== -1) block(event);
+          },
+          true
+        );
+
+        document.addEventListener(
+          'click',
+          function (event) {
+            var el = event.target && event.target.closest && event.target.closest('[name="checkout"], a[href*="/checkout"]');
+            if (el) block(event);
+          },
+          true
+        );
+      })();
+    </script>
+  {%- endif -%}
+{%- endif -%}
