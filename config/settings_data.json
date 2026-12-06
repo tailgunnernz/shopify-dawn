@@ -9,6 +9,9 @@
  */
 {
   "current": {
+    "holiday_closure_enabled": true,
+    "holiday_closure_start": "2026-12-21T00:00+13:00",
+    "holiday_closure_end": "2027-01-10T00:00+13:00",
     "logo": "shopify://shop_images/2logo-solid.svg",
     "logo_width": 200,
     "favicon": "shopify://shop_images/2logo-solid.png",
