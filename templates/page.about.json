@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -11,7 +20,7 @@
     "1631582164c028333c": {
       "type": "custom-liquid",
       "settings": {
-        "custom_liquid": "<div class=\"page-width\"><h1>About Us<\/h1><\/div>",
+        "custom_liquid": "<div class=\"page-width\"><h1>About Us</h1></div>",
         "color_scheme": "background-1",
         "padding_top": 32,
         "padding_bottom": 0
@@ -30,7 +39,7 @@
         "16315821772e1d10e5-1": {
           "type": "text",
           "settings": {
-            "text": "<p>we have worked tirelessly to provide quality products at quality prices.  Over the last 24 years we have worked with and alongside many major New Zealand manufacturers\/importers and our large customer base.  We provide services and products and outfit Commercial Offices, Government Departments, Commercial Hotels, Clubs, Universities, Polytechs, Secondary\/Primary Schools, Churches and Community Halls not to mention Home Offices and Personal Homes.<\/p>",
+            "text": "<p>we have worked tirelessly to provide quality products at quality prices.&nbsp;&nbsp;Over the last 30 years we have worked with and alongside many major New Zealand manufacturers/importers and our large customer base.&nbsp;&nbsp;We provide services and products and outfit Commercial Offices, Government Departments, Commercial Hotels, Clubs, Universities, Polytechs, Secondary/Primary Schools, Churches and Community Halls not to mention Home Offices and Personal Homes.</p>",
             "text_style": "body"
           }
         }
@@ -40,7 +49,7 @@
         "16315821772e1d10e5-1"
       ],
       "settings": {
-        "image": "shopify:\/\/shop_images\/office-desk-in-window-light.jpg",
+        "image": "shopify://shop_images/office-desk-in-window-light.jpg",
         "height": "small",
         "desktop_image_width": "medium",
         "layout": "text_first",
@@ -60,21 +69,21 @@
           "type": "heading",
           "disabled": true,
           "settings": {
-            "heading": "<p>Talk about your brand<\/p>",
+            "heading": "<p>Talk about your brand</p>",
             "heading_size": "h1"
           }
         },
         "16315825023db1931c-1": {
           "type": "text",
           "settings": {
-            "text": "<p>SmartOffice Furniture is a branded part of the Privately Owned New Zealand Company - SmartOffice (2020) Limited. Being owned and operated by Kiwis we understand the requirements of the New Zealand market place. <\/p><p>The furniture industry has changed a lot in the last 20 years, many of our competitors just focus on imported products. At SmartOffice Furniture, we proudly bring to you one of New Zealands biggest ranges of New Zealand made products along side one of the biggest ranges of imported office furniture. We work with our associate companies  actively on a daily basis to ensure that SmartOffice Furniture will always lead the New Zealand office furniture market. SmartOffice Furnture is backed by a large team formed both internally and in association with our manufacturing and supply companies. This team has a depth of knowledge of our industry that makes SmartOffice Furniture the leading furniture supply company that it has become.<\/p><p> <\/p><p><strong>Commercial Office Furniture – Hospitality Furniture – School Furniture - Home Office Furniture - Accommodation Furniture. <\/strong><\/p><p> <\/p><p>SmartOffice Furniture provides quality products and service with competitive pricing.<\/p><p>Additionally SmartOffice Furniture New Zealand based operation has grown to be recognised as a leading furniture supplier to the Pacific Islands exporting products on a regular basis. SmartOffice Furniture's growth ensures increased work\/employment opportunities for our New Zealand owned and operated company and our New Zealand associate companies. We are proud Kiwis creating opportunity for Kiwis.<\/p><p>Providing the service and product, while always maintaining competitive pricing, has been and will continue to be the success of our business<br\/> <\/p><p><strong>We are – Professional – Dedicated – Committed – Skilled – and look forward to working with you.<\/strong><\/p>"
+            "text": "<p>SmartOffice Furniture is a branded part of the Privately Owned New Zealand Company - SmartOffice (2020) Limited. Being owned and operated by Kiwis we understand the requirements of the New Zealand market place.&nbsp;</p><p>The furniture industry has changed a lot in the last 30 years, many of our competitors just focus on imported products. At SmartOffice Furniture, we proudly bring to you one of New Zealands biggest ranges of New Zealand made products along side one of the biggest ranges of imported office furniture. We work with our associate companies &nbsp;actively on a daily basis to ensure that SmartOffice Furniture will always lead the New Zealand office furniture market. SmartOffice Furnture is backed by a large team formed both internally and in association with our manufacturing and supply companies. This team has a depth of knowledge of our industry that makes SmartOffice Furniture the leading furniture supply company that it has become.</p><p>&nbsp;</p><p><strong>Commercial Office Furniture – Hospitality Furniture – School Furniture - Home Office Furniture - Accommodation Furniture.&nbsp;</strong></p><p>&nbsp;</p><p>SmartOffice Furniture provides quality products and service with competitive pricing.</p><p>Additionally SmartOffice Furniture New Zealand based operation has grown to be recognised as a leading furniture supplier to the Pacific Islands exporting products on a regular basis. SmartOffice Furniture's growth ensures increased work/employment opportunities for our New Zealand owned and operated company and our New Zealand associate companies. We are proud Kiwis creating opportunity for Kiwis.</p><p>Providing the service and product, while always maintaining competitive pricing, has been and will continue to be the success of our business<br/>&nbsp;</p><p><strong>We are – Professional – Dedicated – Committed – Skilled – and look forward to working with you.</strong></p>"
           }
         },
         "16315825023db1931c-2": {
           "type": "button",
           "settings": {
             "button_label": "Shop Now",
-            "button_link": "shopify:\/\/collections",
+            "button_link": "shopify://collections",
             "button_style_secondary": false,
             "button_label_2": "",
             "button_link_2": "",
