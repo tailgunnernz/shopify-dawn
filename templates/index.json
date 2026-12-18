@@ -348,7 +348,6 @@
         },
         "row_tW98W9": {
           "type": "row",
-          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/collection_-_value_2.png",
             "caption": "Commercial Grade",
@@ -360,6 +359,7 @@
         },
         "row_qNqxRm": {
           "type": "row",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/collection_-_value_2.png",
             "caption": " HALF PRICE DEAL",
