@@ -7,7 +7,7 @@
   Usage:
     {% render 'holiday-closure' %}               in <head>: styles + script
     {% render 'holiday-closure', banner: true %} after <body>: the banner
-    {% render 'holiday-closure', page: true %}   first thing in <main>: the closed page
+    {% render 'holiday-closure', show_closed_page: true %} first in <main>: the closed page
 
   The products stay in the page source and are only hidden with CSS, so the
   pages keep their content for search engines and come back on time from cache.
@@ -46,7 +46,7 @@
     endif
   -%}
 
-  {%- if page -%}
+  {%- if show_closed_page -%}
     {%- if hc_closed_page -%}
       {%- liquid
         assign hc_page_heading = settings.holiday_closure_page_heading | default: 'Our online store is closed' | replace: '[reopen_date]', hc_reopen
@@ -111,6 +111,7 @@
       }
       {% if settings.holiday_closure_hide_products %}
       html.holiday-closed .holiday-closure-page ~ *,
+      html.holiday-closed .template-404 .button,
       html.holiday-closed .header__search {
         display: none !important;
       }
@@ -131,7 +132,7 @@
           .cart__dynamic-checkout-buttons, #storePickupApp { display: none !important; }
           .holiday-closure-page { display: block; padding-block: 8rem; text-align: center; }
           {% if settings.holiday_closure_hide_products %}
-          .holiday-closure-page ~ *, .header__search { display: none !important; }
+          .holiday-closure-page ~ *, .template-404 .button, .header__search { display: none !important; }
           .header__inline-menu li:has(a[href*='/collections']), .menu-drawer__menu li:has(a[href*='/collections']),
           .footer-block:has(a[href*='/collections']),
           #MainContent .shopify-section:has(a[href*='/products/']) { display: none !important; }
