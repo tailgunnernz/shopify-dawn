@@ -465,7 +465,6 @@
       "blocks": {
         "column_rzByyE": {
           "type": "column",
-          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/new_zealand_collection-17_2.png",
             "title": "New Zealand Flags",
@@ -476,6 +475,7 @@
         },
         "column_zYaGGB": {
           "type": "column",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/new_zealand_collection-17_2.png",
             "title": "10% off New Zealand Flags! CHRISTMAS SALE!&nbsp;",
@@ -486,7 +486,6 @@
         },
         "column_Re38gF": {
           "type": "column",
-          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/world_flags_collection.png",
             "title": "Country Flags",
@@ -497,6 +496,7 @@
         },
         "column_3Jae37": {
           "type": "column",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/world_flags_collection.png",
             "title": "10% off Country Flags! CHRISTMAS SALE!",
