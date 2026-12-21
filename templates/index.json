@@ -14,6 +14,7 @@
       "blocks": {
         "slide_pXKKny": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/CHristmas_email_banner-02_43a316e1-8640-417e-914a-4ce80909560c.jpg",
             "heading": "",
