@@ -1,10 +1,16 @@
 {%- comment -%}
   Holiday closure: turns off online ordering between two times set in
-  Theme settings > Holiday closure, and shows a banner instead.
+  Theme settings > Holiday closure, and shows a banner instead. With "Hide all
+  products" ticked, shop pages (product, collection, search, cart) show a closed
+  page, and links to products are hidden everywhere else.
 
   Usage:
     {% render 'holiday-closure' %}               in <head>: styles + script
     {% render 'holiday-closure', banner: true %} after <body>: the banner
+    {% render 'holiday-closure', page: true %}   first thing in <main>: the closed page
+
+  The products stay in the page source and are only hidden with CSS, so the
+  pages keep their content for search engines and come back on time from cache.
 
   Shopify caches rendered pages, so Liquid's 'now' is the time the page was
   generated, not the time it is viewed. The script re-checks the times in the
@@ -31,19 +37,40 @@
     if hc_now >= hc_start and hc_now < hc_end
       assign hc_server_closed = true
     endif
+
+    assign hc_reopen = settings.holiday_closure_end | date: '%A %-d %B'
+    assign hc_shop_templates = 'product,collection,list-collections,search,cart' | split: ','
+    assign hc_closed_page = false
+    if settings.holiday_closure_hide_products and hc_shop_templates contains template.name
+      assign hc_closed_page = true
+    endif
   -%}
 
-  {%- if banner -%}
+  {%- if page -%}
+    {%- if hc_closed_page -%}
+      {%- liquid
+        assign hc_page_heading = settings.holiday_closure_page_heading | default: 'Our online store is closed' | replace: '[reopen_date]', hc_reopen
+        assign hc_page_text = settings.holiday_closure_page_text | default: 'It reopens on [reopen_date].' | replace: '[reopen_date]', hc_reopen
+      -%}
+      <div class="holiday-closure-page page-width">
+        <h1>{{ hc_page_heading | escape }}</h1>
+        <p>{{ hc_page_text | escape }}</p>
+        <a href="{{ routes.root_url }}" class="button">Back to homepage</a>
+      </div>
+    {%- endif -%}
+  {%- elsif banner -%}
     {%- liquid
-      assign hc_reopen = settings.holiday_closure_end | date: '%A %-d %B'
       assign hc_message = settings.holiday_closure_message | default: 'Online orders are closed over the holidays and reopen on [reopen_date].' | replace: '[reopen_date]', hc_reopen
     -%}
-    <div class="holiday-closure-banner" role="status">
-      <p>{{ hc_message | escape }}</p>
-    </div>
+    {%- unless hc_closed_page -%}
+      <div class="holiday-closure-banner" role="status">
+        <p>{{ hc_message | escape }}</p>
+      </div>
+    {%- endunless -%}
   {%- else -%}
     <style>
-      .holiday-closure-banner {
+      .holiday-closure-banner,
+      .holiday-closure-page {
         display: none;
       }
       html.holiday-closed .holiday-closure-banner {
@@ -73,6 +100,27 @@
       html.holiday-closed #storePickupApp {
         display: none !important;
       }
+      html.holiday-closed .holiday-closure-page {
+        display: block;
+        padding-block: 8rem;
+        text-align: center;
+      }
+      .holiday-closure-page p {
+        margin: 0 0 3rem;
+        font-size: 1.8rem;
+      }
+      {% if settings.holiday_closure_hide_products %}
+      html.holiday-closed .holiday-closure-page ~ *,
+      html.holiday-closed .header__search {
+        display: none !important;
+      }
+      html.holiday-closed .header__inline-menu li:has(a[href*='/collections']),
+      html.holiday-closed .menu-drawer__menu li:has(a[href*='/collections']),
+      html.holiday-closed .footer-block:has(a[href*='/collections']),
+      html.holiday-closed #MainContent .shopify-section:has(a[href*='/products/']) {
+        display: none !important;
+      }
+      {% endif %}
     </style>
     {%- if hc_server_closed -%}
       <noscript>
@@ -81,6 +129,13 @@
           product-form, .product-form__buttons, .product-form__quantity, .shopify-payment-button,
           .quick-add, #cart-icon-bubble, cart-drawer, cart-notification, .cart__ctas,
           .cart__dynamic-checkout-buttons, #storePickupApp { display: none !important; }
+          .holiday-closure-page { display: block; padding-block: 8rem; text-align: center; }
+          {% if settings.holiday_closure_hide_products %}
+          .holiday-closure-page ~ *, .header__search { display: none !important; }
+          .header__inline-menu li:has(a[href*='/collections']), .menu-drawer__menu li:has(a[href*='/collections']),
+          .footer-block:has(a[href*='/collections']),
+          #MainContent .shopify-section:has(a[href*='/products/']) { display: none !important; }
+          {% endif %}
         </style>
       </noscript>
     {%- endif -%}

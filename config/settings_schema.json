@@ -1483,6 +1483,25 @@
         "label": "Message",
         "default": "Online orders are closed over the holidays and reopen on [reopen_date].",
         "info": "[reopen_date] is replaced with the reopening date, e.g. Monday 11 January."
+      },
+      {
+        "type": "checkbox",
+        "id": "holiday_closure_hide_products",
+        "label": "Hide all products",
+        "default": true,
+        "info": "Shop pages show a closed page, and links to products are hidden on the rest of the site."
+      },
+      {
+        "type": "text",
+        "id": "holiday_closure_page_heading",
+        "label": "Closed page heading",
+        "default": "Our online store is closed"
+      },
+      {
+        "type": "text",
+        "id": "holiday_closure_page_text",
+        "label": "Closed page text",
+        "default": "It reopens on [reopen_date]."
       }
     ]
   }
